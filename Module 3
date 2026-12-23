@@ -1,0 +1,86 @@
+AWS-Module 3:
+Difference between fully managed, managed and unmanaged services. EC2 is an unmanaged service where the cx has control over every aspect of their instance, they can micromanage everything to get the needed computing power. Think back to shared responsibiliets, the cx is responsible for what happens in the cloud and AWS is responsible for the cloud.
+in unmanaged services the cx has to do a lot of upkeep like maintenance patching updating securing and so on.
+
+-With unmanaged services like Amazon EC2, you set up and manage everything: the operating system, security updates, and network settings. AWS only takes care of the physical hardware.
+
+Whereas managed services offer where the cx only what they want and the desired services will be managed by AWS. Minimal setup required
+
+-Managed services handle most of the infrastructure for you, but you still need to set up things like deployment options, scaling, and environment settings.
+
+There is also the serverless option where the cx has no access to the server or the vm (underlying infrastructure) hosting his application.
+
+-With fully managed services like AWS Lambda, you don’t manage any servers at all. You upload your code, and AWS takes care of the rest, including infrastructure, scaling, and availability.
+
+the key components of AWS Lambda are the Lambda function itself, Triggers and Runtime.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+AWS Lambda:
+Lambda is a serverless compute service (function as a service)
+Lambda runs code in response to an event without the need to provision or manage servers. It automatically manages infrastructure, scales resources up or down based on the volume of requests.
+
+Lambda is ideal for building responsive, event-driven applications across a wide range of industries.
+	- Real-time image processing for a social media app
+		* When a user uploads an image (trigger) lambda resizes that photo applies filters and saves in an optimised format for storage. This serverless approach makes it possible to handle huge volumes without managing infrastructure.
+	- Personalized content delivery for news aggregators
+		* When a user clicks on the search bar personalized recommendation are ushered to the top. Lambda tailors recommendations based on user preference. 
+	- Real-time event handling for an online game
+		* Keeps track of real-time event changes such as gooping doing or tacking damage unlocking a trophy.
+
+Main advantages of using Lambda: No need to manage infrastructure, can scale up or down to manage peak hours or low traffic. Only runs when triggered therefore saving cost in comparison to running always in the background. Charges only for the time spent active, down to the millisecond.
+
+The key components of Lambda are TRIGGERS, LAMBDA FUNCTION & RUNTIMES
+
+
+
+
+
+
+
+Containers and Orchestration on AWS:
+Package everything an application needs to run like code config dependencies runtime (creating consistent environment)
+
+Containers can be deployed oon top of EC2 (unmanaged services) but thatll be a lot of work. In ggf containers can be deployed using the container Orchestraion Services which monitor the lifecycle (starting and stopping) they also scale out when high traffic and in when low traffic. Also handling Recovery, Failure, Monitoring and updates.
+
+
+Two main container Orchestration options: 
+>Amazon ECS (Elastic Container Service):
+	Streamlined integrated, fully managed but parameters must be defined.
+
+>Amazon EKS (Elastic Kubernetes Service):
+	Open source, more complex more control/flexibility for high scale bzw. Hybrid deployments.
+
+
+Amazon ECR (Elastic Container Registry):
+	Orchestration services get their containers from ECR, ECR stores the container images
+
+
+
+
+
+Containers can run in two options:
+EC2:
+	Full developer control but the vm and underlying infrastructor should be managed by the dev
+Fargate:
+	Serverless offering efficncy and convinence, dev only need to worry abt the container.
+
+Steps:
+upload image to ECR “stored securely and ready to use” -> 
+Choose orchestration service based on what you need EKS or ECS ->
+Choose compute option EC2 or Fargate
+
+With AWS deploying and managing containers is convenient efficient and scalable
+	
+
