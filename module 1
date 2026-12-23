@@ -1,0 +1,244 @@
+AWS Cloud Practitioner
+
+---------
+
+Module 1:
+
+Client-Server Module:
+
+coffe shop analogy
+
+Barista is the Server (cloud server in AWS
+Customer is the Client
+
+> User makes a request to the server
+
+> Server validates the legitimasy of the request
+# by checking: did the cx pay? is the request something we can make´
+
+> Server returns respone
+
+ -------------
+ 
+You only pay what you use
+
+in contrast to on-premise datacenters
+you cannot simply minimize the number 
+of servers working during a slow day therefore
+increasing cost by keeping servers online 
+even though theyre idle.
+With AWS cloud computing the business
+decideds how many hours a day a server
+is online and how many days a week
+additionally how many servers are required 
+on a said day.
+
+No pre-pay - no capacity constraints worries
+more resources can be provisioned and deprovisioned
+at will
+
+When resources are deprovisioned, we stop paying for 
+them immediatly, pay only for what you consume or use
+
+
+ -------------
+ 
+Cloud Computing:
+
+** Is the on demand delivery of IT resources,
+over the internet (hence cloud), with 
+pay as you go pricing ** 
+
+Use resources as needed, stop paying whenever you stop 
+using, accessable remotly. Everything needed to manage infrastructure 
+is an internet connection to log into your aws account
+
+No contracts, no need to call a sales rep. pay for what you use
+stop paying when you stop using
+
+
+Cloud deployment types: 
+ > Cloud-based deployment:
+
+allows the business to use AWS powerful computers and tols
+without having to invest in expensive infrastructure
+the business might choose to migrate some of its files
+to the cloud and keep some on premise. 
+
+Businesses might choose to develp more apps and files
+on the cloud.
+
+ > On-Premises deployment:
+
+doesnt offer many of the cloud benifts but is sought after
+due to its low latency.
+On-Premise is also referred to as Legacy IT infrastructure.
+
+
+ > Hybrid deployment:
+ 
+In a hybrid deployment, cloud-based resources and
+on-premises infrastructure work together.
+
+Due to regualtions, some companies are required to keep 
+some information on premise but still decied to use
+cloud for some of the benifts it offers.
+
+Multi-cloud deployments can also 
+be considered hybrid deployments.
+ 
+
+ -------------
+
+ 
+Benifits of the AWS Cloud:
+
+> Pay as you go: trade fixed expenses by variable
+expenses. space, infrastructure usw.
+fixed costs have to be always paid and budgets have to 
+be based around that cost.
+meanwhile with AWS: get billed for only what you use.
+as well as having built-in budgeting and billing
+tools to help find ways to save money.
+
+> Benifts from massive economies of scale:
+because aws is bulding datacenters around the world
+buying resources in bulk, aws get them at a 
+discounted rate allowing them to pass on the lower cost
+to their cx.
+
+> Stop guessing capacity:
+traditionally buy hardware based on projected usage.
+youre stuck with hardware you purchased regardless
+of whether you fail to meet projection or exceed them.
+
+you end up paying more for hardware you dont use, or have to pay more
+for hardware and storage space.
+
+with aws, scaling takes minutes. you provision needed resources
+for the present and then use scaling mechanisms to scale up or down
+on day to day demand.
+
+> Increase speed and agility:
+take risks and if they dont pay up you can just cancel
+all in all spend less time provisioning and deprovisioning
+and more time innovating and optimizing.
+
+> Save money on running and maintaining Datacenters:
+not just the upfront costs but also the cost of running
+and maintaing servers. instead of spending on worrying about resources
+focus on cx.
+
+> Go global in minutes:
+instead of having to create an on-premise datacenter
+in the new location, you can with aws  deploy your applications
+to an AWS region in the desired destination managed by aws
+
+the time to expand sinks from months/years to minutes.
+
+
+with AWS your business can achieve cost saving, time
+saving and ability to tap into massive global infrastructure
+
+
+ -------------
+ 
+Introduction to AWS Global Infrastructure:
+
+high availability: 
+It's risky to have a giant data center that houses
+everything, incase a naturla disaster happens
+or a power outage you dont want access to everything.
+
+Therefore we ened high availability and fault
+tolerance.
+
+High availability means your applications stay
+accessable with minimum downtime.
+Even if a component fails another one picks
+up the slack.
+
+Fault tolerance takes it a step further,
+making sure the system continues to operate even
+if multiple components fail.
+Basically. building resiliance to every layer
+so that no one fault brings down the whole system.
+
+Thats why AWS operates in many different regiens
+of the world.
+Every region has minumum 3 Availabilty Zones (AZ)
+for redundancy.
+AZs are not close to each other to avoid
+collateral damage in case of a naturla disaster.
+
+More with redundancy, every AZ has multiple 
+data centers with their own Power, Networking and
+connectivity.
+
+ -------------
+ 
+ The AWS Shared Responsibility Model:
+ 
+Both AWS and the client are responsible for security.
+AWS is responsible for the security	of the cloud
+(Physical Network and hypervisor layers)
+
+-- AWS is responsible for protecting the
+ infrastructure that runs all of the services
+ offered in the AWS Cloud.
+ This infrastructure is composed of the
+ hardware, software, networking
+ and facilities that run AWS Cloud
+ services. --
+
+while the client is responsible for the security
+in the cloud.
+(OS, Data)
+
+-- Customers are responsible for managing
+security requirements for their data,including 
+which data they store on AWS and
+who has access to that data.
+Customers also control how access to
+the data is granted, managed, and revoked.
+Additionally, customers are responsible for
+client-side encryption. --
+
+AWS will notify if vunrabilites are found
+but will not deploy a patch.
+
+Main purpose of the Responsibility shared model
+is to be on the same page regarding which tasks are 
+aws' responsibility and which are the cx's.
+
+-- Shared responsibilities
+
+Depending on the service used, 
+responsibilities might shift between the 
+customer and AWS. 
+Components such as server-side 
+encryption, network traffic protection, 
+platform and application management, 
+and OS, network, and firewall configuration 
+vary by service in terms of who is 
+responsible for these items. 
+As you learn more about different types of 
+services, you will see specific examples 
+of how these elements are divided 
+between the customer and AWS --
+
+ -------------
+
+Applying Cloud Concepts to Real 
+Life Use Cases:
+
+further the your infrastructure is the more latency.
+for example if a company has a cx from asia or eu
+they have the oppertunaty to deploy their applications in
+the those regions.
+
+since the ground work is already laid, even small
+businesses can benift from using AWS.
+
+##################################
+
