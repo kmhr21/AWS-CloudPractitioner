@@ -1,0 +1,178 @@
+AWS-Module 2:
+
+Introduction to Amazon EC2 (Elastic Cloud):
+
+> Compute refers to the processing power needed to run applications, manage data and perform calculations. 
+-- Cloud computing makes this power available on demand. Businesses can access and use these powers without having to own or maintain the physical hardware.
+
+ ------------------------------------------
+
+Advantages of EC2 in comparison to on-premises server:
+1.	High flexibility
+2.	Cost effectiveness
+3.	Quick
+Request the EC2 instances when needed and stop using them when the need stops.
+Billing only for running instances, not stopped or terminated ones.
+EC2 instances are VMs.
+VMs share an underlying hardware. Multiple VMs sharing the same hardware is called “Multitenancy”
+Each VM is isolated from each other yet all of the share the resources provided by the host.
+>> Hypervisor is a software running on the host machine, its job is to make sure the resources are shared between the VMs and that they are isolated.
+AWS’ job is to manage the host and the hypervisor.
+ The cx chooses the configuration of the instance, for example:
+> What OS do we want to run? What apps (internal or external)? Hosting DB usw…
+>Networking aspect, what requests make it to the server? Are they public or private?
+
+The instances are also resizable. (Memory and CPU)
+AWS made acquiring servers more convenient and cost effective through Compute as a Service (CaaS) model.
+Amazon EC2 Instance Types:
+EC2 instances can be visualized as different types of coffee machine. Vareity because different cx have different needs. That’s why if we want our business to run efficiency we need different instances.
+** Instance types are grouped in families that offer varying combination of CPU Storage and networking capacities. Giving the cx flexibility to optimize for certain types of tasks by choosing specific instance for a specific workload. **
+
+INSTANCE FAMILIES: 
+
+•	General purpose:
+•	Good starting point if the workload is not clear at the start
+•	Balanced resources ( CPU, Storage and Networking capacities )
+•	Diverse workloads
+•	Web servers
+•	Code repos
+•	Compute Optimized:
+•	Ideal for compute-intensive tasks 
+•	Gaming servers
+•	High-performance computing [HPC] eg: Machine Learning or scientific modeling
+•	Memory Optimized:
+•	Memory-intensive tasks
+•	Delivering fast performance for workloads that process large data sets in memory
+•	Accelerated Computing:
+•	Floating point number calculations
+•	Graphic processing
+•	Data pattern matching
+•	Hardware accelerators
+o	They use co-processers that perform functions more efficiently than is possible in software running on CPUs
+•	Storage Optimized:
+•	High performance for locally stored data
+After choosing the Instance Type the next step step is to choose the right size.
+Bigger storage more CPU will cost more but a choice is not permanent as we the cloud allows us to pivot.
+How to Provision AWS Resources:
+In AWS everything (provision, revoke or manage resources) works through APIs. 
+Main ways to call AWS APIs: ** AWS Management Console ** AWS Command Line Interface (CLI) ** AWS Software Development Kit (SDK)
+AWS Management Console: 
+Browser based that allows user to manage their resources visually. Great for getting started.
+Some uses are to set up test environments, view AWS bills, monitoring resources and managing non-technical tasks. Manual point and click design. It’s recommended to avoid this later on because of the many
+steps where humans can make errors.
+AWS CLI:
+Allows users to interact with AWS services through text-based inputs (commands). Making automation through scripting possible (removing the potential human error in the management console)
+Cloudshell is AWS’ cloud-based terminal. 
+
+AWS SDK:
+Makes it possible to interact with resources using programming languages
+-- Key takeaways: Interacting with AWS services
+All interactions with services are powered by APIs. You can access these APIs through three primary methods: the AWS Management Console, the AWS CLI, or the AWS SDK. Let's review these methods. -- 
+
+
+
+
+
+
+
+
+
+Amazon EC2 Pricing:
+•	On Demand
+a.	Only pay for the duration the instance runs (per hour or per second)
+b.	No long-term commitment or upfront payment
+c.	Ideal for new users
+•	Savings Planes
+a.	Lower EC2 prices for a commitment to a constant usage $/hr for a year or three
+•	Reserved Instances
+a.	Ideal for steady state workloads – predictable usage
+- up to 75% discount compared to On-Demand after 1 or 3 year commitments (all upfront, partial upfront or no upfront)
+•	Spot Instances
+o	Request spare EC2 capacities with 90% discount compared to On-Demand
+o	AWS can reclaim within a 2 min warning
+o	Resuming later is possible
+•	Dedicated Hosts
+o	Actual physical servers reserved for isolation use
+o	Ideal for security sensitive
+o	Total control over instance placement and resource allocation
+o	Great to meeting certain compliance and regulatory needs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scaling Amazon EC2:
+
+When planning for a business instead of taking the peak or minimum usage into consideration, what about when it’s a new business and the client doesn’t even know what the business requires?
+This is when AWS Scalability and Elasticity come into play.
+The workload can be provisioned for the exact demand in real time. Making the client happy as well as the company.
+Setting up redundant instances in multiple regions to ensure availability, this means if there are issues with one instance the others can pick up the slack.
+
+Scalability is about a system’s potential to grow over time, whereas elasticity is about the dynamic, on-demand adjustment of resources.
+Using my own words:
+Scalability focuses more on the future of the company being able to add more resources and instances as the company grows to meet increased workloads. 
+Whereas Elasticity refers to the ability to automatically scale up or downs in response to real time changes.
+Scale out (horizontal scaling) means adding more resources or machines to meet increased workload.
+Scale up (vertical scaling) refers to adding more power to existing machines or resources.
+EC2 autoscaling adds instances based on demand, when that demand goes away so do the instances, meaning that every minute of the day had the desired number of instances.
+
+With the help of Amazon CloudWatch, collect and monitor metrics like latency and performance. This data determines when scaling is needed to happen and it happens automatically.
+
+
+
+
+
+Directing Traffic with Elastic Load Balancing (ELB):
+
+In an AWS environment, we do not want an idle instance or an overly loaded one. This is were Load Balancer comes into action. 
+Load Balancer takes requests and routes them to instances. 
+Third party LBs work fine in an AWS environment; however, we are responsible for managing, patching, upgrading and handling failover while performing maintenance when necessary.
+Opposite to AWS ELB where we only must configure it.
+Amazon’s ELB manages internal and external traffic to improve application scalability, without adding to the hourly cost.
+ELB is the middle point between front and backend instances. When scaling out instead oh having to manually connect the new (e.g. backend) to every point in the front which might get very complicated
+when we have a lot of instances running. We use the host or the ELB which will direct traffic to the new backend.
+This way the front end will redirect traffic only to the ELB and then the ELB will distribute the traffic to the backend with least requests.
+If the backend needs to scale up, it provisions an instance in real time and informs the ELB that its ready for traffic.
+
+	Routing methods:
+•	Round Robin: distributes traffic evenly across all available servers in a cycle manner
+•	Least connection: routes traffic to the server with the fewest active connections
+•	IP Hash: uses the client’s IP to consistently route traffic to the same server
+•	Least Response Time: directs traffic to the server with the least response time
+
+
+
+
+
+
+
+
+Messaging and Queuing:
+- Simple Queuing Service (SQS) Simple Notification Service (SNS).
+- Tightly coupled architecture vs Loosely coupled architecture.
+Tightly coupled architecture is when two applications communicate with each other directly. Works fine so long both are in sync, however, as soon as one application fails the whole system breaks down.
+A loosely couple architecture on the other hand places a buffer (message queue) between the two applications. Application A places the requests in a buffer and as soon as application B has time it’ll start 
+working on them. This way if application B fails, application A will not fail and will still be able to send messages which will remain in the queue until they are eventually processed.
+
+SNS payloads require a response immediately. Can be used to send SMS or emails to end users. 
+SQS is a buffer. Messages in a buffer are called payloads it is where payloads are stored until they are processed. SQS scale automatically and is easy to configure.
+
+Monolithic applications consist of multiple components working together, if one fails the whole application fails.
+Microservice architecture: application components are loosely coupled meaning if one fails the others continue to function normally promoting flexibility and reliability.
+
+Eventbridge: used in ordering applications. Decouples the process of notifying the restaurant processing payments inventory management and dispatch therefore if one process fails, the whole application doesn’t go down. Allowing it to handle high volumes.
+SNS Segmentation allows customers to subscribe to topics that interest them. Sending personalized notifications.
