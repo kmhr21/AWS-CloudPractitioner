@@ -98,5 +98,61 @@ Outposts
 — AWS Outposts is a fully managed hybrid cloud solution that extends AWS infrastructure and services to on-premises data centers. It provides a consistent experience between on premises and the AWS Cloud, offering compute, storage, and networking components.
 Good for: Low-latency applications, data processing in remote locations, migrating and modernizing legacy applications, and meeting regulatory compliance or data residency requirements
 
-AWS Elastic Beanstalk is a managed service for deploying and scaling web applications. AWS Batch runs large-scale batch computing workloads. Amazon Lightsail offers simplified VPS, storage, and networking. AWS Outposts extends AWS services to on-premises environments.
 
+##############
+
+Assessment:
+ What is the customer responsible for managing in a serverless service like AWS Lambda?
+
+	The application code.
+		With serverless services like Lambda, customers are responsible for the application code. AWS manages the infrastructure, scaling, and availability.
+
+ A developer is launching a new microservice and wants to focus only on writing and deploying code. They do not want to manage servers, handle scaling,
+or worry about infrastructure availability. Which AWS service model is BEST for this use case?
+
+	Serverless
+		With serverless services, customers can focus solely on writing and deploying code. AWS fully manages infrastructure, scaling, and availability, so customers do not have to worry about managing servers or capacity.
+
+ Which scenario is the BEST fit for using AWS Lambda?
+	Automatically processing images as users upload them to an Amazon S3 bucket
+		Lambda is perfect for this event-driven use case. It can run code in response to uploads and scale automatically based on the number of events.
+
+ A company is launching a containerized photo application and has built the container image, which needs to be stored securely. They plan to use Kubernetes for
+orchestration and prefer not to manage any servers. Which combination of AWS services BEST fits their needs?
+
+	Amazon Elastic Container Registry (Amazon ECR), Amazon Elastic Kubernetes Service (Amazon EKS), and AWS Fargate
+		Amazon ECR stores container images, Amazon EKS handles Kubernetes orchestration, and AWS Fargate runs containers without server management. This combination offers seamless orchestration with no infrastructure maintenance.
+
+ A development team at a travel company has stored their hotel booking system’s container image in Amazon Elastic Container Registry (Amazon ECR) and is ready to
+deploy it. They need a service that can automatically start and stop containers based on traffic, scale up or down with demand, and monitor the health of the system. Which service does the team need next?
+
+	An orchestration service like Amazon Elastic Container Service (Amazon ECS) or Amazon Elastic Kubernetes Service (Amazon EKS)
+		Amazon ECS or Amazon EKS can automatically scale containers, handle health checks, and manage their lifecycle based on traffic demand, which fits the team’s requirements.
+
+ A development team at an e-commerce company is working on a new website. The application runs fine on their local machines, but when they attempt to deploy it to a staging environment,
+it does not work as expected. The team wants to make sure that the application runs consistently across all development, testing, and production environments going forward. Which solution
+should the team use to make sure that the application runs the same across all environments? 
+
+	Package the application in a container that includes all dependencies.
+		Containers bundle the application, runtime, and dependencies together, providing consistency across all environments from development to production.
+
+ A pharmaceutical research company needs to run thousands of simulations to analyze protein folding. These compute-heavy tasks are run in parallel and do not require real-time interaction.
+The company wants the jobs to be automatically scheduled and scaled based on computing demand. Which AWS service BEST fits this workload?
+
+	AWS Batch
+		AWS Batch is designed for large-scale batch workloads and can automatically manage and scale compute resources for job queues.
+
+ A freelance developer is building a blog for a client with minimal traffic. They want a basic, cost-effective solution that includes storage and compute in one package, without having to
+deal with complex configurations or scaling concerns. Which AWS service is the BEST fit?
+
+	Amazon Lightsail
+		Lightsail is great for small projects like blogs and basic websites, and it offers predictable pricing and ease of use.
+
+
+
+
+AWS Elastic Beanstalk is a managed service for deploying and scaling web applications. AWS Batch runs large-scale batch computing workloads. Amazon Lightsail offers simplified VPS, storage, and networking. 
+AWS Outposts extends AWS services to on-premises environments.
+
+
+##############
